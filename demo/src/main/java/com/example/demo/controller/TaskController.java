@@ -1,0 +1,27 @@
+package com.example.demo.controller;
+
+import com.example.demo.model.Task;
+import com.example.demo.repository.TaskRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/tasks")
+@CrossOrigin(origins = "http://localhost:3000") // Importante para o React futuramente
+public class TaskController {
+
+    @Autowired
+    private TaskRepository repository;
+
+    @GetMapping
+    public List<Task> getAllTasks() {
+        return repository.findAll();
+    }
+
+    @PostMapping
+    public Task createTask(@RequestBody Task task) {
+        return repository.save(task);
+    }
+}
